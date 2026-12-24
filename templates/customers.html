@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container section-header left">
+    <div class="header-flex">
+        <div>
+            <h2>Clienți Înregistrați</h2>
+        </div>
+        <a href="{{ url_for('customer_form') }}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Adaugă Client</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Cod</th>
+                    <th>
+                        Nume
+                        <a href="{{ url_for('customers', sort='asc') }}" style="color: {{ 'var(--primary)' if current_sort == 'asc' else 'var(--text-muted)' }}; margin-left: 5px;" title="Sortează A-Z"><i class="fa-solid fa-arrow-up-a-z"></i></a>
+                        <a href="{{ url_for('customers', sort='desc') }}" style="color: {{ 'var(--primary)' if current_sort == 'desc' else 'var(--text-muted)' }}; margin-left: 2px;" title="Sortează Z-A"><i class="fa-solid fa-arrow-down-z-a"></i></a>
+                    </th>
+                    <th>Prenume</th>
+                    <th>Email</th>
+                    <th>Data Înregistrării</th>
+                    <th>Acțiuni</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td style="color: var(--text-muted);">#{{ item['idcustomers'] }}</td>
+                    <td class="product-name">{{ item['LastName'] }}</td>
+                    <td class="product-name">{{ item['FirstName'] }}</td>
+                    <td>{{ item['Email'] }}</td>
+                    <td>{{ item['RegistrationDate'] }}</td>
+                    <td class="actions">
+                        <a href="{{ url_for('customer_form', id=item['idcustomers']) }}" class="btn-icon edit" title="Editează"><i class="fa-solid fa-pen"></i></a>
+                        <form action="{{ url_for('delete_customer', id=item['idcustomers']) }}" method="POST" style="display: inline;">
+                            <button type="submit" class="btn-icon delete" title="Șterge" onclick="return confirm('Sigur dorești să ștergi?');"><i class="fa-solid fa-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 40px;">Fără date.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

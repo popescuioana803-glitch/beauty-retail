@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <h2>{% if item %}Editează Comanda{% else %}Creează Comandă Nouă{% endif %}</h2>
+        
+        <form action="{{ url_for('order_form', id=item['idorders']) if item else url_for('order_form') }}" method="POST">
+            <div class="form-group">
+                <label for="customer_id">Selectează Clientul</label>
+                <select id="customer_id" name="customer_id" required>
+                    <option value="">-- Alege Clientul --</option>
+                    {% for customer in customers %}
+                        <option value="{{ customer['idcustomers'] }}" {% if item and item['idcustomers'] == customer['idcustomers'] %}selected{% endif %}>
+                            {{ customer['LastName'] }} {{ customer['FirstName'] }} ({{ customer['Email'] }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-actions" style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 30px;">
+                <a href="{{ url_for('orders') }}" class="btn btn-secondary" style="background:#e0e0e0; color:var(--text-dark);">Anulează</a>
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Salvează</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

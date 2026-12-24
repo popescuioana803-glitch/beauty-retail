@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <h2>{% if item %}Editează Produsul în Comandă{% else %}Adaugă Produs într-o Comandă{% endif %}</h2>
+
+        <form
+            action="{{ url_for('order_item_form', order_id=item['idorders'], product_id=item['idproducts']) if item else url_for('order_item_form') }}"
+            method="POST">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="idorders">Comanda (ID - Client)</label>
+                    <select id="idorders" name="idorders" required {% if item %}readonly
+                        style="pointer-events:none; background:#eee;" {% endif %}>
+                        <option value="">-- Alege Comanda --</option>
+                        {% for order in orders %}
+                        <option value="{{ order['idorders'] }}" {% if item and item['idorders']==order['idorders']
+                            %}selected{% endif %}>
+                            #{{ order['idorders'] }} - {{ order['LastName'] }} {{ order['FirstName'] }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="idproducts">Produsul</label>
+                    <select id="idproducts" name="idproducts" required {% if item %}readonly
+                        style="pointer-events:none; background:#eee;" {% endif %}>
+                        <option value="">-- Alege Produsul --</option>
+                        {% for product in products %}
+                        <option value="{{ product['idproducts'] }}" {% if item and
+                            item['idproducts']==product['idproducts'] %}selected{% endif %}>
+                            {{ product['ProductName'] }} ({{ product['Price'] }} RON)
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="quantity">Cantitate</label>
+                    <input type="number" id="quantity" name="quantity" min="1"
+                        value="{{ item['Quantity'] if item else '1' }}" required>
+                </div>
+            </div>
+
+            <div class="form-actions" style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 30px;">
+                <a href="{{ url_for('order_items') }}" class="btn btn-secondary"
+                    style="background:#e0e0e0; color:var(--text-dark);">Anulează</a>
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Salvează</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

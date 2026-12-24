@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-content">
+        <h1>Descoperă<br>Frumusețea Autentică</h1>
+        <p>Beauty Retail este destinația ta premium pentru produse de make-up și skincare de lux. Calitate garantată și branduri de top mondiale.</p>
+        <a href="{{ url_for('products') }}" class="btn btn-primary">
+            Explorează Colecția <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+</div>
+
+<div class="container features">
+    <div class="feature-card">
+        <i class="fa-solid fa-crown"></i>
+        <h3>Branduri Premium</h3>
+        <p>Aducem cele mai exclusiviste branduri de lux direct la tine acasă, garantând calitatea superioară.</p>
+    </div>
+    <div class="feature-card">
+        <i class="fa-solid fa-gem"></i>
+        <h3>Produse Autentice</h3>
+        <p>Garantăm 100% calitatea și originalitatea fiecărui produs aflat în stocul nostru.</p>
+    </div>
+    <div class="feature-card">
+        <i class="fa-solid fa-truck-fast"></i>
+        <h3>Livrare Rapidă</h3>
+        <p>Comanda ta ajunge în cel mai scurt timp posibil, mereu în siguranță și perfect ambalată.</p>
+    </div>
+</div>
+
+{% if premium_products %}
+<div class="container" style="margin-top: 80px; text-align: center;">
+    <h2 style="font-size: 32px; margin-bottom: 40px; color: var(--primary-dark);">Colecția Premium (> 100 RON)</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+        {% for prod in premium_products %}
+        <div style="background: var(--bg-glass); padding: 25px; border-radius: 15px; border: 1px solid var(--primary-light); box-shadow: var(--shadow-soft); transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+            <i class="fa-solid fa-gem" style="font-size: 24px; color: var(--primary); margin-bottom: 15px;"></i>
+            <h3 style="font-size: 20px; font-family: var(--font-display); margin-bottom: 10px; color: var(--text-dark);">{{ prod['ProductName'] }}</h3>
+            <p style="color: var(--primary-dark); font-weight: bold; font-size: 18px;">{{ "%.2f"|format(prod['Price']) }} RON</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if reviews %}
+<div class="container testimonials-section" style="margin-top: 80px; text-align: center;">
+    <h2 style="font-size: 32px; margin-bottom: 40px; color: var(--primary-dark);">Ce Spun Clienții Noștri</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+        {% for review in reviews %}
+        <div class="testimonial-card" style="background: var(--bg-glass-dark); padding: 30px; border-radius: 20px; box-shadow: var(--shadow-soft); text-align: left; position: relative;">
+            <i class="fa-solid fa-quote-left" style="font-size: 30px; color: var(--primary-light); position: absolute; top: 20px; right: 20px; opacity: 0.5;"></i>
+            <div style="color: var(--primary); margin-bottom: 10px; font-size: 14px;">
+                {% for i in range(review['Rating']) %}
+                    <i class="fa-solid fa-star"></i>
+                {% endfor %}
+            </div>
+            <p style="font-style: italic; color: var(--text-muted); margin-bottom: 20px; font-size: 15px;">"{{ review['Comment'] }}"</p>
+            <div style="border-top: 1px solid var(--border-soft); padding-top: 15px;">
+                <strong style="display: block; color: var(--text-dark); font-family: var(--font-display); font-size: 18px;">{{ review['FirstName'] }}</strong>
+                <span style="color: var(--text-muted); font-size: 13px;">A achiziționat: <span style="color: var(--primary-dark); font-weight: 500;">{{ review['ProductName'] }}</span></span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

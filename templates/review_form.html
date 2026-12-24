@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <h2>{% if item %}Editează Recenzia{% else %}Adaugă Recenzie Nouă{% endif %}</h2>
+        
+        <form action="{{ url_for('review_form', id=item['idreviews']) if item else url_for('review_form') }}" method="POST">
+            
+            <div class="form-group">
+                <label for="idcustomers">Client</label>
+                <select id="idcustomers" name="idcustomers" required>
+                    <option value="">-- Alege Clientul --</option>
+                    {% for c in customers %}
+                        <option value="{{ c['idcustomers'] }}" {% if item and item['idcustomers'] == c['idcustomers'] %}selected{% endif %}>
+                            {{ c['LastName'] }} {{ c['FirstName'] }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="idproducts">Produs</label>
+                    <select id="idproducts" name="idproducts" required>
+                        <option value="">-- Alege Produsul --</option>
+                        {% for p in products %}
+                            <option value="{{ p['idproducts'] }}" {% if item and item['idproducts'] == p['idproducts'] %}selected{% endif %}>
+                                {{ p['ProductName'] }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="idorders">Cod Comandă (Opțional / Validare)</label>
+                    <select id="idorders" name="idorders" required>
+                        <option value="">-- Alege Comanda --</option>
+                        {% for o in orders %}
+                            <option value="{{ o['idorders'] }}" {% if item and item['idorders'] == o['idorders'] %}selected{% endif %}>
+                                #{{ o['idorders'] }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="rating">Rating (1 - 5 Stele)</label>
+                <input type="number" id="rating" name="rating" min="1" max="5" value="{{ item['Rating'] if item else '5' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="comment">Comentariu</label>
+                <textarea id="comment" name="comment" rows="4" style="width: 100%; padding: 15px; border: 1px solid rgba(0,0,0,0.1); border-radius: 12px; font-family: var(--font-sans); background: #fafafa; resize: vertical;">{{ item['Comment'] if item else '' }}</textarea>
+            </div>
+
+            <div class="form-actions" style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 30px;">
+                <a href="{{ url_for('reviews') }}" class="btn btn-secondary" style="background:#e0e0e0; color:var(--text-dark);">Anulează</a>
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Salvează</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

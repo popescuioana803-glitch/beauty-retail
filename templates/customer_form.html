@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <h2>{% if item %}Editează Client{% else %}Adaugă Client Nou{% endif %}</h2>
+        
+        <form action="{{ url_for('customer_form', id=item['idcustomers']) if item else url_for('customer_form') }}" method="POST">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="first_name">Prenume</label>
+                    <input type="text" id="first_name" name="first_name" value="{{ item['FirstName'] if item else '' }}" required placeholder="Ex: Ana" pattern="^[^0-9]+$" title="Prenumele nu poate conține cifre.">
+                </div>
+                <div class="form-group">
+                    <label for="last_name">Nume</label>
+                    <input type="text" id="last_name" name="last_name" value="{{ item['LastName'] if item else '' }}" required placeholder="Ex: Popescu" pattern="^[^0-9]+$" title="Numele nu poate conține cifre.">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Adresă de Email</label>
+                <input type="email" id="email" name="email" value="{{ item['Email'] if item else '' }}" required placeholder="customer@example.com" style="width: 100%; padding: 15px 20px; border: 1px solid rgba(0,0,0,0.1); border-radius: 12px; font-family: var(--font-sans); background: #fafafa;">
+            </div>
+
+            <div class="form-actions" style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 30px;">
+                <a href="{{ url_for('customers') }}" class="btn btn-secondary" style="background:#e0e0e0; color:var(--text-dark);">Anulează</a>
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Salvează</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

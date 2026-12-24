@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container section-header left">
+    <div class="header-flex">
+        <div>
+            <h2>Recenzii Produse</h2>
+        </div>
+        <a href="{{ url_for('review_form') }}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Adaugă Recenzie</a>
+    </div>
+</div>
+
+{% if stats %}
+<div class="container" style="margin-bottom: 30px;">
+    <div style="background: var(--bg-glass); padding: 20px; border-radius: 15px; border: 1px solid var(--border-soft); display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+        {% for stat in stats %}
+        <div style="text-align: center; padding: 10px 20px; background: rgba(255,255,255,0.5); border-radius: 10px;">
+            <div style="color: var(--primary); font-size: 14px; margin-bottom: 5px;">
+                {% for i in range(stat['Rating']) %}
+                    <i class="fa-solid fa-star"></i>
+                {% endfor %}
+            </div>
+            <span style="font-weight: bold; font-size: 18px; color: var(--text-dark);">{{ stat['Count'] }}</span>
+            <span style="color: var(--text-muted); font-size: 13px;">recenzii</span>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<div class="container">
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Client</th>
+                    <th>Produs</th>
+                    <th>Comandă Asoc.</th>
+                    <th>Rating</th>
+                    <th>Comentariu</th>
+                    <th>Data</th>
+                    <th>Acțiuni</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td style="color: var(--text-muted);">#{{ item['idreviews'] }}</td>
+                    <td>{{ item['FirstName'] }} {{ item['LastName'] }}</td>
+                    <td class="product-name">{{ item['ProductName'] }}</td>
+                    <td style="color: var(--text-muted);">#{{ item['idorders'] }}</td>
+                    <td style="color: var(--primary);">
+                        {% for i in range(item['Rating']) %}
+                            <i class="fa-solid fa-star"></i>
+                        {% endfor %}
+                    </td>
+                    <td style="font-style: italic;">"{{ item['Comment'] }}"</td>
+                    <td>{{ item['ReviewDate'] }}</td>
+                    <td class="actions">
+                        <a href="{{ url_for('review_form', id=item['idreviews']) }}" class="btn-icon edit" title="Editează"><i class="fa-solid fa-pen"></i></a>
+                        <form action="{{ url_for('delete_review', id=item['idreviews']) }}" method="POST" style="display: inline;">
+                            <button type="submit" class="btn-icon delete" title="Șterge" onclick="return confirm('Sigur dorești să ștergi?');"><i class="fa-solid fa-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8" style="text-align: center; padding: 40px;">Fără date.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

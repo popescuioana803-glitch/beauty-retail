@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <h2>{% if item %}Editează Categoria{% else %}Adaugă Categorie Nouă{% endif %}</h2>
+        
+        <form action="{{ url_for('category_form', id=item['idcategories']) if item else url_for('category_form') }}" method="POST">
+            <div class="form-group">
+                <label for="name">Nume Categorie</label>
+                <input type="text" id="name" name="name" value="{{ item['CategoryName'] if item else '' }}" required placeholder="Ex: Face Makeup">
+            </div>
+
+            <div class="form-actions" style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 30px;">
+                <a href="{{ url_for('categories') }}" class="btn btn-secondary" style="background:#e0e0e0; color:var(--text-dark);">Anulează</a>
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Salvează</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

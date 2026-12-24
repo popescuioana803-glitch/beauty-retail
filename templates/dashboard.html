@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero" style="min-height: 40vh; padding: 60px 20px;">
+    <div class="hero-content">
+        <h1>Dashboard Administrare</h1>
+        <p>Alege tabelul pe care dorești să îl gestionezi (Adăugare, Modificare, Ștergere).</p>
+    </div>
+</div>
+
+<div class="container features" style="margin-top: -40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;">
+    
+    <a href="{{ url_for('categories') }}" class="feature-card" style="text-decoration: none; color: inherit; display: block;">
+        <i class="fa-solid fa-list-ul"></i>
+        <h3>Categorii</h3>
+        <p>Gestionează categoriile de produse (ex: Skincare, Lip Makeup)</p>
+    </a>
+
+    <a href="{{ url_for('brands') }}" class="feature-card" style="text-decoration: none; color: inherit; display: block;">
+        <i class="fa-solid fa-tag"></i>
+        <h3>Branduri</h3>
+        <p>Gestionează brandurile disponibile și țara de origine</p>
+    </a>
+
+    <a href="{{ url_for('products') }}" class="feature-card" style="text-decoration: none; color: inherit; display: block;">
+        <i class="fa-solid fa-box-open"></i>
+        <h3>Produse</h3>
+        <p>Gestionează colecția principală de articole de beauty</p>
+    </a>
+
+    <a href="{{ url_for('customers') }}" class="feature-card" style="text-decoration: none; color: inherit; display: block;">
+        <i class="fa-solid fa-users"></i>
+        <h3>Clienți</h3>
+        <p>Gestionează datele clienților înregistrați</p>
+    </a>
+
+    <a href="{{ url_for('orders') }}" class="feature-card" style="text-decoration: none; color: inherit; display: block;">
+        <i class="fa-solid fa-shopping-cart"></i>
+        <h3>Comenzi</h3>
+        <p>Vizualizează și gestionează comenzile plasate de clienți</p>
+    </a>
+
+    <a href="{{ url_for('order_items') }}" class="feature-card" style="text-decoration: none; color: inherit; display: block;">
+        <i class="fa-solid fa-boxes-stacked"></i>
+        <h3>Produse per Comandă</h3>
+        <p>Gestionează legătura Many-to-Many între comenzi și produse</p>
+    </a>
+
+    <a href="{{ url_for('reviews') }}" class="feature-card" style="text-decoration: none; color: inherit; display: block;">
+        <i class="fa-solid fa-star"></i>
+        <h3>Recenzii</h3>
+        <p>Gestionează feedback-ul și rating-urile produselor</p>
+    </a>
+
+</div>
+
+{% if expensive_products %}
+<div class="container section-header left" style="margin-top: 60px;">
+    <div>
+        <h2><i class="fa-solid fa-chart-line" style="color: var(--primary);"></i> Business Insights</h2>
+        <p class="subtitle">Media prețurilor din magazin este de <strong>{{ "%.2f"|format(avg_price) }} RON</strong>.</p>
+        <p class="subtitle" style="color: var(--primary-dark); font-size: 18px; margin-top: 10px;">
+            <i class="fa-solid fa-coins"></i> Valoarea Totală a Stocului: <strong>{{ "%.2f"|format(total_value) }} RON</strong>
+        </p>
+    </div>
+</div>
+
+<div class="container" style="margin-bottom: 50px;">
+    <div class="table-responsive">
+        <table class="data-table" style="background: var(--bg-glass-dark); box-shadow: none; border: 1px solid var(--border-soft);">
+            <thead>
+                <tr>
+                    <th>Produs de Lux</th>
+                    <th>Preț (RON)</th>
+                    <th>Diferență față de medie</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for prod in expensive_products %}
+                <tr>
+                    <td class="product-name" style="font-weight: bold; color: var(--text-dark);">{{ prod['ProductName'] }}</td>
+                    <td class="price" style="color: var(--primary-dark);">{{ "%.2f"|format(prod['Price']) }} lei</td>
+                    <td style="color: #4caf50; font-weight: bold;">+ {{ "%.2f"|format(prod['Price'] - avg_price) }} lei</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

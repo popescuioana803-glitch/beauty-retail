@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container section-header left">
+    <div class="header-flex">
+        <div>
+            <h2>Produse per Comandă (Order Items)</h2>
+        </div>
+        <a href="{{ url_for('order_item_form') }}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Adaugă Produs în Comandă</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Cod Comandă</th>
+                    <th>Nume Produs</th>
+                    <th>Cantitate</th>
+                    <th>Preț Unitar (la cumpărare)</th>
+                    <th>Total Linie</th>
+                    <th>Acțiuni</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td style="color: var(--text-muted);">#{{ item['idorders'] }}</td>
+                    <td class="product-name">{{ item['ProductName'] }}</td>
+                    <td>{{ item['Quantity'] }} buc</td>
+                    <td class="price">{{ "%.2f"|format(item['UnitPrice']) }} RON</td>
+                    <td class="price">{{ "%.2f"|format(item['Quantity'] * item['UnitPrice']) }} RON</td>
+                    <td class="actions">
+                        <form action="{{ url_for('delete_order_item', order_id=item['idorders'], product_id=item['idproducts']) }}" method="POST" style="display: inline;">
+                            <button type="submit" class="btn-icon delete" title="Șterge" onclick="return confirm('Sigur dorești să ștergi acest produs din comandă?');"><i class="fa-solid fa-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 40px;">Fără date.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

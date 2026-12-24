@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container section-header left">
+    <div class="header-flex">
+        <div>
+            <h2>Colecția noastră de Produse</h2>
+            <p class="subtitle">Vizualizare date interconectate din tabelele: Produse, Branduri, Categorii</p>
+        </div>
+        <a href="{{ url_for('add_product') }}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Adaugă Produs Nou</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Cod</th>
+                    <th>Nume Produs</th>
+                    <th>Preț (RON)</th>
+                    <th>Stoc curent</th>
+                    <th>Brand</th>
+                    <th>Categorie</th>
+                    <th>Acțiuni</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td style="color: var(--text-muted);">#{{ product['idproducts'] }}</td>
+                    <td class="product-name">{{ product['ProductName'] }}</td>
+                    <td class="price">{{ "%.2f"|format(product['Price']) }} lei</td>
+                    <td>
+                        <span class="stock-badge {% if product['Stock'] < 20 %}low-stock{% endif %}">
+                            {{ product['Stock'] }} buc
+                        </span>
+                    </td>
+                    <td>{{ product['BrandName'] }}</td>
+                    <td>{{ product['CategoryName'] }}</td>
+                    <td class="actions">
+                        <a href="{{ url_for('edit_product', id=product['idproducts']) }}" class="btn-icon edit" title="Editează"><i class="fa-solid fa-pen"></i></a>
+                        <form action="{{ url_for('delete_product', id=product['idproducts']) }}" method="POST" style="display: inline;">
+                            <button type="submit" class="btn-icon delete" title="Șterge" onclick="return confirm('Sigur dorești să ștergi acest produs elegant din colecție?');"><i class="fa-solid fa-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 40px; color: var(--text-muted);">Colecția este momentan goală.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

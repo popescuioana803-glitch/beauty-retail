@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <h2>Editează Produsul</h2>
+        
+        <form action="{{ url_for('edit_product', id=product['idproducts']) }}" method="POST">
+            <div class="form-group">
+                <label for="name">Nume Produs</label>
+                <input type="text" id="name" name="name" value="{{ product['ProductName'] }}" required>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="price">Preț (RON)</label>
+                    <input type="number" id="price" name="price" step="0.01" min="0.01" value="{{ product['Price'] }}" required>
+                </div>
+                <div class="form-group">
+                    <label for="stock">Stoc Curent</label>
+                    <input type="number" id="stock" name="stock" min="0" value="{{ product['Stock'] }}" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="brand_id">Brand</label>
+                    <select id="brand_id" name="brand_id" required>
+                        {% for brand in brands %}
+                            <option value="{{ brand['idbrands'] }}" {% if brand['idbrands'] == product['idbrands'] %}selected{% endif %}>
+                                {{ brand['BrandName'] }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category_id">Categorie</label>
+                    <select id="category_id" name="category_id" required>
+                        {% for category in categories %}
+                            <option value="{{ category['idcategories'] }}" {% if category['idcategories'] == product['idcategories'] %}selected{% endif %}>
+                                {{ category['CategoryName'] }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-actions" style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 30px;">
+                <a href="{{ url_for('products') }}" class="btn btn-secondary" style="background:#e0e0e0; color:var(--text-dark);">Anulează</a>
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Actualizează</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
